@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
+const { cities } = require("../lib/cities");
 
 // Run the app against a temporary copy of the data directory
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "kitchen-store-test-"));
@@ -85,6 +86,118 @@ test("unknown page returns custom 404 page and unknown API returns JSON 404", as
   const api = await request("/api/does-not-exist");
   assert.equal(api.status, 404);
   assert.equal(api.body.success, false);
+});
+
+// ---------------------------------------------------------------------------
+// City guide pages, sitemap and robots.txt
+// ---------------------------------------------------------------------------
+test("city guide hub lists every city and links to each guide", async () => {
+  const res = await request("/cities");
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("content-type"), /text\/html/);
+  assert.ok(res.text.includes('rel="canonical" href="https://kitchenpro-store.onrender.com/cities"'));
+  assert.ok(cities.length >= 30, "expected at least 30 city guides");
+  for (const city of cities) {
+    assert.ok(res.text.includes(`href="/cities/${city.slug}"`), `/cities should link to ${city.slug}`);
+    assert.ok(res.text.includes(`<h3>${city.name}</h3>`), `/cities should show ${city.name}`);
+  }
+  assert.ok(res.text.includes('"@type":"CollectionPage"'));
+  assert.ok(res.text.includes('"@type":"FAQPage"'));
+
+  // Store pages should link to the city guides for discovery and crawling.
+  const home = await request("/");
+  assert.ok(home.text.includes('href="/cities"'), "home page should link to /cities");
+});
+
+test("every city guide returns unique, informative HTML with structured data", async () => {
+  const seenTitles = new Set();
+  const seenDescriptions = new Set();
+  const seenBlocks = new Set();
+
+  for (const city of cities) {
+    const res = await request(`/cities/${city.slug}`);
+    assert.equal(res.status, 200, `${city.slug} should be 200`);
+    assert.match(res.headers.get("content-type"), /text\/html/);
+    const html = res.text;
+
+    const title = (html.match(/<title>([^<]+)<\/title>/) || [])[1];
+    const description = (html.match(/<meta name="description" content="([^"]+)"/) || [])[1];
+    assert.ok(title && title.includes(city.name), `${city.slug} needs a title with its city name`);
+    assert.ok(description && description.length >= 80, `${city.slug} needs a descriptive meta description`);
+    assert.ok(!seenTitles.has(title), `duplicate title for ${city.slug}`);
+    assert.ok(!seenDescriptions.has(description), `duplicate meta description for ${city.slug}`);
+    seenTitles.add(title);
+    seenDescriptions.add(description);
+
+    assert.ok(
+      html.includes(`<h1>Kitchen Equipment in ${city.name}</h1>`),
+      `${city.slug} should have a city-specific H1`
+    );
+    assert.ok(html.includes(`rel="canonical" href="https://kitchenpro-store.onrender.com/cities/${city.slug}"`));
+    assert.ok(html.includes('"@type":"FAQPage"'), `${city.slug} should include FAQ structured data`);
+    assert.ok(html.includes('"@type":"BreadcrumbList"'), `${city.slug} should include breadcrumb structured data`);
+    assert.ok(html.includes('"@type":"WebPage"'), `${city.slug} should include WebPage structured data`);
+
+    // Areas and product recommendations render from the city data and live catalogue.
+    assert.ok(html.includes(city.areas[0]), `${city.slug} should list local areas`);
+    for (const [productId] of city.favorites) {
+      assert.ok(html.includes(`href="/product/${productId}"`), `${city.slug} should link to product ${productId}`);
+    }
+    assert.ok(html.includes('href="/cities"'), `${city.slug} should link back to the city hub`);
+    for (const nearby of city.nearby) {
+      assert.ok(html.includes(`href="/cities/${nearby}"`), `${city.slug} should link to nearby city ${nearby}`);
+    }
+
+    // Unique editorial blocks across cities (teasers, tips, FAQ answers, product reasons).
+    const blocks = [
+      city.teaser,
+      ...city.tips.map(([, text]) => text),
+      ...city.faqs.map(([, answer]) => answer),
+      ...city.favorites.map(([, reason]) => reason),
+    ];
+    for (const block of blocks) {
+      const key = block.toLowerCase().replace(/\s+/g, " ").trim();
+      assert.ok(!seenBlocks.has(key), `duplicate editorial block in ${city.slug}: ${block.slice(0, 60)}`);
+      seenBlocks.add(key);
+    }
+
+    // Word count (visible text without scripts/markup): pages should be genuinely informative.
+    const visible = html
+      .replace(/<script[\s\S]*?<\/script>/g, " ")
+      .replace(/<style[\s\S]*?<\/style>/g, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&[a-z#0-9]+;/gi, " ");
+    const words = visible.split(/\s+/).filter(Boolean).length;
+    assert.ok(words >= 600, `${city.slug} should have at least 600 words, got ${words}`);
+  }
+  assert.ok(seenTitles.size === cities.length);
+  assert.ok(seenDescriptions.size === cities.length);
+});
+
+test("unknown city guide returns the custom 404 page", async () => {
+  const res = await request("/cities/atlantis");
+  assert.equal(res.status, 404);
+  assert.match(res.text, /Page Not Found/);
+});
+
+test("sitemap.xml lists store pages and every city guide; robots.txt points to it", async () => {
+  const res = await request("/sitemap.xml");
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("content-type"), /xml/);
+  assert.ok(res.text.includes("<loc>https://kitchenpro-store.onrender.com/</loc>"));
+  assert.ok(res.text.includes("<loc>https://kitchenpro-store.onrender.com/cities</loc>"));
+  assert.ok(res.text.includes("<loc>https://kitchenpro-store.onrender.com/product/1</loc>"));
+  for (const city of cities) {
+    assert.ok(
+      res.text.includes(`<loc>https://kitchenpro-store.onrender.com/cities/${city.slug}</loc>`),
+      `sitemap should include ${city.slug}`
+    );
+  }
+
+  const robots = await request("/robots.txt");
+  assert.equal(robots.status, 200);
+  assert.ok(robots.text.includes("Sitemap: https://kitchenpro-store.onrender.com/sitemap.xml"));
+  assert.ok(robots.text.includes("Disallow: /admin"));
 });
 
 // ---------------------------------------------------------------------------

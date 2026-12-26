@@ -12,6 +12,12 @@ const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const PUBLIC_DIR = path.join(__dirname, "public");
 const ADMIN_DIR = path.join(__dirname, "admin");
 
+const { cities, bySlug: cityBySlug, regions } = require("./lib/cities");
+const { renderCityPage, renderCitiesHub } = require("./lib/city-pages");
+
+// Public base URL used for canonical links, sitemap and structured data.
+const SITE_URL = (process.env.SITE_URL || "https://kitchenpro-store.onrender.com").replace(/\/+$/, "");
+
 // Data files
 const PRODUCTS_FILE = path.join(DATA_DIR, "products.json");
 const ORDERS_FILE = path.join(DATA_DIR, "orders.json");
@@ -536,6 +542,51 @@ app.get("/checkout", (req, res) => res.sendFile(path.join(PUBLIC_DIR, "checkout.
 app.get("/about", (req, res) => res.sendFile(path.join(PUBLIC_DIR, "about.html")));
 app.get("/contact", (req, res) => res.sendFile(path.join(PUBLIC_DIR, "contact.html")));
 app.get("/admin", (req, res) => res.sendFile(path.join(ADMIN_DIR, "admin.html")));
+
+// City guides: server-rendered for SEO, with unique hand-written local content.
+app.get("/cities", (req, res) => {
+  res.type("html").send(renderCitiesHub({ cities, bySlug: cityBySlug, regions, siteUrl: SITE_URL }));
+});
+
+app.get("/cities/:slug", (req, res, next) => {
+  const city = cityBySlug.get(String(req.params.slug || "").toLowerCase());
+  if (!city) return next();
+  const products = readJson(PRODUCTS_FILE);
+  res.type("html").send(
+    renderCityPage(city, { cities, bySlug: cityBySlug, regions, products, siteUrl: SITE_URL })
+  );
+});
+
+app.get("/sitemap.xml", (req, res) => {
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const urls = [
+    { loc: `${SITE_URL}/`, changefreq: "daily", priority: "1.0" },
+    { loc: `${SITE_URL}/products`, changefreq: "daily", priority: "0.9" },
+    ...readJson(PRODUCTS_FILE).map((p) => ({
+      loc: `${SITE_URL}/product/${encodeURIComponent(p.id)}`,
+      changefreq: "weekly",
+      priority: "0.7",
+    })),
+    { loc: `${SITE_URL}/cities`, changefreq: "weekly", priority: "0.9" },
+    ...cities.map((c) => ({
+      loc: `${SITE_URL}/cities/${c.slug}`,
+      changefreq: "weekly",
+      priority: "0.8",
+    })),
+    { loc: `${SITE_URL}/about`, changefreq: "monthly", priority: "0.5" },
+    { loc: `${SITE_URL}/contact`, changefreq: "monthly", priority: "0.5" },
+  ];
+  const escapeXml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const body = urls
+    .map(
+      (u) =>
+        `  <url>\n    <loc>${escapeXml(u.loc)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+    )
+    .join("\n");
+  res
+    .type("application/xml")
+    .send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`);
+});
 
 // ---------------------------------------------------------------------------
 // 404 + error handlers
