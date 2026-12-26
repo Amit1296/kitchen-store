@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop premium kitchen equipment, cookware, and appliances online. Best prices on branded kitchen tools with fast delivery.">
+  <title>Home - KitchenPro</title>
+  <link rel="stylesheet" href="/css/style.css?v=4">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container">
+      <div class="ticker" aria-label="Current offers">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span class="announce-item">Mega Sale: Up to 70% OFF on Top Brands</span>
+            <span class="announce-sep">|</span>
+            <span class="announce-item">Free Delivery on Orders Above ₹499</span>
+            <span class="announce-sep">|</span>
+            <span class="announce-item">No Cost EMI on Select Products</span>
+            <span class="announce-sep">|</span>
+            <span class="announce-item">Genuine Products with Manufacturer Warranty</span>
+            <span class="announce-sep">|</span>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span class="announce-item">Mega Sale: Up to 70% OFF on Top Brands</span>
+            <span class="announce-sep">|</span>
+            <span class="announce-item">Free Delivery on Orders Above ₹499</span>
+            <span class="announce-sep">|</span>
+            <span class="announce-item">No Cost EMI on Select Products</span>
+            <span class="announce-sep">|</span>
+            <span class="announce-item">Genuine Products with Manufacturer Warranty</span>
+            <span class="announce-sep">|</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Kitchen<span>Pro</span></a>
+      <form class="search-bar" action="/products" method="get" role="search">
+        <input type="text" name="search" placeholder="Search for Products, Brands and More" id="searchInput" aria-label="Search products">
+        <button type="submit" class="search-btn" aria-label="Search">&#128269;</button>
+      </form>
+      <div class="nav-actions">
+        <a href="/contact" class="seller-link">Become a Seller</a>
+        <a href="/cart" class="cart-link">&#128722; Cart <span class="cart-count" id="cartCount">0</span></a>
+      </div>
+      <button class="menu-toggle" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Category Navigation -->
+  <nav class="category-nav">
+    <div class="container">
+      <a href="/products?category=cookware">Cookware</a>
+      <a href="/products?category=appliances">Appliances</a>
+      <a href="/products?category=knives">Knives</a>
+      <a href="/products?category=utensils">Utensils</a>
+      <a href="/products?category=bakeware">Bakeware</a>
+      <a href="/products?category=storage">Storage</a>
+      <a href="/products">All Products</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-tag">NEW ARRIVALS</div>
+          <h1>Premium Kitchen Equipment at Best Prices</h1>
+          <p>Shop from a wide range of cookware, appliances, and kitchen tools. Get free delivery on orders above ₹499.</p>
+          <div class="hero-offers">
+            <div class="offer-pill">Bank Offer: 10% Instant Discount</div>
+            <div class="offer-pill">No Cost EMI from ₹500/month</div>
+          </div>
+          <div class="hero-actions">
+            <a href="/products" class="btn btn-secondary btn-lg">Shop Now</a>
+            <a href="/about" class="btn btn-outline btn-lg">Learn More</a>
+          </div>
+        </div>
+        <div class="hero-image-section">
+          <div class="hero-emoji-float">&#127859;</div>
+          <div class="hero-badge-card">
+            <div class="hero-badge-big">70%</div>
+            <div class="hero-badge-text">OFF</div>
+          </div>
+          <div class="hero-floating-card hero-float-1">
+            <span>&#128293;</span>
+            <span>Best Seller</span>
+          </div>
+          <div class="hero-floating-card hero-float-2">
+            <span>&#11088;</span>
+            <span>4.8 Rated</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Strip -->
+  <section class="services-strip">
+    <div class="container">
+      <div class="services-grid">
+        <div class="service-item">
+          <span class="service-icon">&#128666;</span>
+          <div>
+            <h4>Free Delivery</h4>
+            <p>On orders above ₹499</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">&#128274;</span>
+          <div>
+            <h4>Secure Payment</h4>
+            <p>100% secure checkout</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">&#128260;</span>
+          <div>
+            <h4>Easy Returns</h4>
+            <p>7-day return policy</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">&#128222;</span>
+          <div>
+            <h4>24/7 Support</h4>
+            <p>Dedicated help desk</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="category-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Shop by Category</h2>
+        <a href="/products" class="section-link">View All &#8594;</a>
+      </div>
+      <div class="category-grid">
+        <a href="/products?category=cookware" class="category-card">
+          <span class="category-icon">&#127859;</span>
+          <h3>Cookware</h3>
+          <p>Pots, Pans & More</p>
+        </a>
+        <a href="/products?category=appliances" class="category-card">
+          <span class="category-icon">&#9889;</span>
+          <h3>Appliances</h3>
+          <p>Mixers, Blenders</p>
+        </a>
+        <a href="/products?category=knives" class="category-card">
+          <span class="category-icon">&#128298;</span>
+          <h3>Knives</h3>
+          <p>Knife Sets</p>
+        </a>
+        <a href="/products?category=utensils" class="category-card">
+          <span class="category-icon">&#129375;</span>
+          <h3>Utensils</h3>
+          <p>Cooking Tools</p>
+        </a>
+        <a href="/products?category=bakeware" class="category-card">
+          <span class="category-icon">&#129473;</span>
+          <h3>Bakeware</h3>
+          <p>Molds & Trays</p>
+        </a>
+        <a href="/products?category=storage" class="category-card">
+          <span class="category-icon">&#128230;</span>
+          <h3>Storage</h3>
+          <p>Containers</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flash Sale Banner -->
+  <section class="flash-sale-banner">
+    <div class="container">
+      <div class="flash-sale-inner">
+        <div class="flash-sale-left">
+          <span class="flash-icon">&#9889;</span>
+          <h2>Flash Sale</h2>
+          <p>Hurry up! Deals end in:</p>
+        </div>
+        <div class="flash-countdown" id="flashCountdown">
+          <div class="countdown-block"><span id="cd-hours">08</span><small>HRS</small></div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-block"><span id="cd-mins">45</span><small>MIN</small></div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-block"><span id="cd-secs">30</span><small>SEC</small></div>
+        </div>
+        <a href="/products" class="btn btn-secondary">Shop Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Sellers -->
+  <section class="products-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Best Sellers</h2>
+        <a href="/products" class="section-link">View All &#8594;</a>
+      </div>
+      <div class="product-grid" id="featuredProducts">
+        <div class="loading">Loading products...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deal of the Day -->
+  <section class="deal-of-day">
+    <div class="container">
+      <div class="deal-day-inner">
+        <div class="deal-day-left">
+          <div class="deal-tag">DEAL OF THE DAY</div>
+          <h2 id="dealTitle">Loading...</h2>
+          <p id="dealDesc" class="deal-description"></p>
+          <div class="deal-prices">
+            <span class="deal-price" id="dealPrice"></span>
+            <span class="deal-old-price" id="dealOldPrice"></span>
+            <span class="deal-discount" id="dealDiscount"></span>
+          </div>
+          <div class="deal-features" id="dealFeatures"></div>
+          <a href="/products" class="btn btn-secondary btn-lg" id="dealLink">Grab This Deal</a>
+        </div>
+        <div class="deal-day-right">
+          <div class="deal-emoji" id="dealEmoji">&#127859;</div>
+          <div class="deal-savings" id="dealSavings"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Deals -->
+  <section class="products-section deals-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Top Deals</h2>
+        <a href="/products" class="section-link">View All &#8594;</a>
+      </div>
+      <div class="product-grid" id="dealProducts">
+        <div class="loading">Loading products...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Showcase -->
+  <section class="brand-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Top Brands We Offer</h2>
+      </div>
+      <div class="brand-grid">
+        <div class="brand-card">
+          <div class="brand-name">Prestige</div>
+          <div class="brand-desc">Premium Cookware</div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-name">Hawkins</div>
+          <div class="brand-desc">Pressure Cookers</div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-name">Borosil</div>
+          <div class="brand-desc">Glassware & More</div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-name">Pigeon</div>
+          <div class="brand-desc">Kitchen Appliances</div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-name">Milton</div>
+          <div class="brand-desc">Insulated Kitchenware</div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-name">Butterfly</div>
+          <div class="brand-desc">Home Appliances</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="why-section">
+    <div class="container">
+      <div class="section-header section-header-center">
+        <h2 class="section-title">Why Choose KitchenPro?</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">&#10024;</div>
+          <h3>Premium Quality</h3>
+          <p>Every product is handpicked and tested for quality before it reaches you.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">&#128176;</div>
+          <h3>Best Prices</h3>
+          <p>We offer the most competitive prices with regular sales and bank offers.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">&#128666;</div>
+          <h3>Fast Delivery</h3>
+          <p>Lightning-fast delivery across India. Same-day delivery in select cities.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">&#128737;</div>
+          <h3>Genuine Products</h3>
+          <p>100% authentic products directly sourced from authorized distributors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-inner">
+        <div class="newsletter-text">
+          <h2>Subscribe to Our Newsletter</h2>
+          <p>Get exclusive deals, new arrivals, and kitchen tips delivered to your inbox.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required aria-label="Email address">
+          <button type="submit" class="btn btn-secondary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-brand">
+          <a href="/" class="logo">Kitchen<span>Pro</span></a>
+          <p>Your one-stop shop for premium kitchen equipment and cookware. We bring you the best products from top brands at competitive prices.</p>
+          <div class="footer-social" aria-label="Social media">
+            <span class="social-link" title="Facebook">f</span>
+            <span class="social-link" title="Twitter">t</span>
+            <span class="social-link" title="LinkedIn">in</span>
+            <span class="social-link" title="YouTube">&#9654;</span>
+          </div>
+        </div>
+        <div>
+          <h3>About</h3>
+          <ul>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/products">Shop All</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Help</h3>
+          <ul>
+            <li><a href="/contact">Payments</a></li>
+            <li><a href="/contact">Shipping</a></li>
+            <li><a href="/contact">Cancellation &amp; Returns</a></li>
+            <li><a href="/contact">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Policy</h3>
+          <ul>
+            <li><a href="/about">Return Policy</a></li>
+            <li><a href="/about">Terms Of Use</a></li>
+            <li><a href="/about">Security</a></li>
+            <li><a href="/about">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-item"><span>&#127968;</span> Become a Seller</div>
+        <div class="footer-bottom-item"><span>&#128188;</span> Advertise</div>
+        <div class="footer-bottom-item"><span>&#127873;</span> Gift Cards</div>
+        <div class="footer-bottom-item"><span>&#10067;</span> Help Center</div>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <div class="container">&#169; 2026 KitchenPro.com | All Rights Reserved</div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js?v=4"></script>
+  <script>
+    // Flash Sale Countdown (persisted across page loads)
+    (function() {
+      var KEY = 'flashSaleDeadline';
+      var DURATION = (8 * 3600 + 45 * 60 + 30) * 1000;
+      var deadline = Number(localStorage.getItem(KEY));
+      if (!deadline || deadline < Date.now()) {
+        deadline = Date.now() + DURATION;
+        localStorage.setItem(KEY, String(deadline));
+      }
+      var hoursEl = document.getElementById('cd-hours');
+      var minsEl = document.getElementById('cd-mins');
+      var secsEl = document.getElementById('cd-secs');
+      function pad(n) { return n < 10 ? '0' + n : String(n); }
+      function tick() {
+        var remaining = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
+        hoursEl.textContent = pad(Math.floor(remaining / 3600));
+        minsEl.textContent = pad(Math.floor((remaining % 3600) / 60));
+        secsEl.textContent = pad(remaining % 60);
+        if (remaining <= 0) clearInterval(timer);
+      }
+      tick();
+      var timer = setInterval(tick, 1000);
+    })();
+
+    // Load Products
+    fetch('/api/products')
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (!data.success) throw new Error('Failed to load products');
+        var products = data.products || [];
+        var featuredGrid = document.getElementById('featuredProducts');
+        var featured = products.slice(0, 5);
+        featuredGrid.innerHTML = featured.map(createProductCard).join('') ||
+          '<div class="loading">No products available.</div>';
+
+        var dealGrid = document.getElementById('dealProducts');
+        var deals = products.filter(function(p) { return p.oldPrice; }).slice(0, 5);
+        dealGrid.innerHTML = (deals.length ? deals : featured).map(createProductCard).join('');
+
+        // Deal of the Day
+        var dotd = products[0];
+        if (dotd) {
+          document.getElementById('dealTitle').textContent = dotd.name;
+          document.getElementById('dealDesc').textContent = dotd.description;
+          document.getElementById('dealPrice').textContent = '\u20B9' + dotd.price.toLocaleString('en-IN');
+          document.getElementById('dealOldPrice').textContent = dotd.oldPrice ? '\u20B9' + dotd.oldPrice.toLocaleString('en-IN') : '';
+          var disc = dotd.oldPrice ? Math.round((1 - dotd.price / dotd.oldPrice) * 100) : 0;
+          document.getElementById('dealDiscount').textContent = disc > 0 ? disc + '% OFF' : '';
+          document.getElementById('dealEmoji').textContent = dotd.image || '\uD83C\uDF73';
+          if (dotd.oldPrice) {
+            document.getElementById('dealSavings').textContent = 'You Save \u20B9' + (dotd.oldPrice - dotd.price).toLocaleString('en-IN');
+          }
+          if (dotd.features && dotd.features.length) {
+            document.getElementById('dealFeatures').innerHTML = '<ul>' + dotd.features.slice(0, 3).map(function(f) {
+              return '<li>' + escapeHtml(f) + '</li>';
+            }).join('') + '</ul>';
+          }
+          var dealLink = document.getElementById('dealLink');
+          if (dealLink) dealLink.href = '/product/' + encodeURIComponent(dotd.id);
+        }
+      })
+      .catch(function() {
+        document.getElementById('featuredProducts').innerHTML = '<div class="loading">Could not load products. Please refresh the page.</div>';
+        document.getElementById('dealProducts').innerHTML = '';
+      });
+
+    function createProductCard(p) {
+      var discount = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+      var rating = productRating(p.id);
+
+      return '<a href="/product/' + encodeURIComponent(p.id) + '" class="product-card">' +
+        '<div class="product-image">' +
+          escapeHtml(p.image || '\uD83C\uDF73') +
+          (p.oldPrice ? '<span class="product-badge">' + discount + '% off</span>' : '') +
+          '<button class="product-wishlist" onclick="event.preventDefault();" aria-label="Add to wishlist">&#9825;</button>' +
+        '</div>' +
+        '<div class="product-info">' +
+          '<div class="product-brand">KitchenPro</div>' +
+          '<h3 class="product-name">' + escapeHtml(p.name) + '</h3>' +
+          '<div class="product-rating">' +
+            '<span class="rating-badge">' + rating + '</span>' +
+            '<span class="rating-count">(' + productRatingCount(p.id) + ')</span>' +
+          '</div>' +
+          '<div class="product-price">' +
+            '<span class="price">\u20B9' + p.price.toLocaleString('en-IN') + '</span>' +
+            (p.oldPrice ? '<span class="old-price">\u20B9' + p.oldPrice.toLocaleString('en-IN') + '</span>' : '') +
+            (discount > 0 ? '<span class="discount">' + discount + '% off</span>' : '') +
+          '</div>' +
+          '<div class="product-delivery">Free <span>delivery</span></div>' +
+        '</div>' +
+      '</a>';
+    }
+
+    // Newsletter signup
+    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var form = this;
+      var email = document.getElementById('newsletterEmail').value.trim();
+      fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email })
+      })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          if (data.success) {
+            form.innerHTML = '<p style="color: var(--success); font-weight: 500;">Thanks for subscribing!</p>';
+          } else {
+            showToast(data.message || 'Could not subscribe. Please try again.', 'error');
+          }
+        })
+        .catch(function() { showToast('Could not subscribe. Please try again.', 'error'); });
+    });
+  </script>
+</body>
+</html>

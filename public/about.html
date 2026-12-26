@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - KitchenPro</title>
+  <link rel="stylesheet" href="/css/style.css?v=4">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Kitchen<span>Pro</span></a>
+      <form class="search-bar" action="/products" method="get" role="search">
+        <input type="text" name="search" placeholder="Search for Products, Brands and More" aria-label="Search products">
+        <button type="submit" class="search-btn" aria-label="Search">&#128269;</button>
+      </form>
+      <div class="nav-actions">
+        <a href="/contact" class="seller-link">Become a Seller</a>
+        <a href="/cart" class="cart-link">&#128722; Cart <span class="cart-count" id="cartCount">0</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <nav class="category-nav">
+    <div class="container">
+      <a href="/products?category=cookware">Cookware</a>
+      <a href="/products?category=appliances">Appliances</a>
+      <a href="/products?category=knives">Knives</a>
+      <a href="/products?category=utensils">Utensils</a>
+      <a href="/products?category=bakeware">Bakeware</a>
+      <a href="/products?category=storage">Storage</a>
+    </div>
+  </nav>
+
+  <section class="hero-banner" style="padding: 32px 0;">
+    <div class="container">
+      <div class="hero-content" style="grid-template-columns: 1fr; text-align: center;">
+        <div class="hero-text">
+          <h1>About KitchenPro</h1>
+          <p>Your trusted partner for premium kitchen equipment since 2020</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 40px 0;">
+    <div class="container">
+      <div style="background: var(--white); padding: 32px; border-radius: var(--radius-sm); border: 1px solid var(--gray-200); margin-bottom: 16px;">
+        <h2 style="font-size: 1.5rem; font-weight: 500; margin-bottom: 20px; color: var(--dark);">Our Story</h2>
+        <p style="color: var(--gray-700); line-height: 1.8; margin-bottom: 16px;">
+          Welcome to KitchenPro, your one-stop destination for premium kitchen equipment and cookware. 
+          Since 2020, we've been serving home cooks and professional chefs with the finest selection 
+          of kitchen tools, appliances, and accessories.
+        </p>
+        <p style="color: var(--gray-700); line-height: 1.8;">
+          Founded with a passion for cooking and quality craftsmanship, we curate products that combine 
+          functionality with elegant design. Every item in our collection is handpicked to ensure 
+          it meets our high standards of quality and durability.
+        </p>
+      </div>
+      
+      <div style="background: var(--white); padding: 32px; border-radius: var(--radius-sm); border: 1px solid var(--gray-200); margin-bottom: 16px;">
+        <h2 style="font-size: 1.5rem; font-weight: 500; margin-bottom: 20px; color: var(--dark);">Our Mission</h2>
+        <p style="color: var(--gray-700); line-height: 1.8;">
+          We believe that great cooking starts with great tools. Our mission is to provide high-quality, 
+          durable, and innovative kitchen equipment at affordable prices. We carefully curate our 
+          collection to ensure every product meets our strict quality standards. From professional chefs 
+          to home cooks, we aim to equip every kitchen with the best tools for culinary excellence.
+        </p>
+      </div>
+      
+      <div style="background: var(--white); padding: 32px; border-radius: var(--radius-sm); border: 1px solid var(--gray-200);">
+        <h2 style="font-size: 1.5rem; font-weight: 500; margin-bottom: 20px; color: var(--dark);">Why Choose Us</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+          <div style="text-align: center; padding: 24px; background: var(--gray-100); border-radius: var(--radius-sm);">
+            <div style="font-size: 2.5rem; margin-bottom: 12px;">✨</div>
+            <h3 style="font-size: 1rem; font-weight: 500; margin-bottom: 8px;">Premium Quality</h3>
+            <p style="font-size: 0.875rem; color: var(--gray-600);">Products from trusted brands, carefully selected.</p>
+          </div>
+          <div style="text-align: center; padding: 24px; background: var(--gray-100); border-radius: var(--radius-sm);">
+            <div style="font-size: 2.5rem; margin-bottom: 12px;">💰</div>
+            <h3 style="font-size: 1rem; font-weight: 500; margin-bottom: 8px;">Best Prices</h3>
+            <p style="font-size: 0.875rem; color: var(--gray-600);">Competitive pricing with regular offers.</p>
+          </div>
+          <div style="text-align: center; padding: 24px; background: var(--gray-100); border-radius: var(--radius-sm);">
+            <div style="font-size: 2.5rem; margin-bottom: 12px;">🚚</div>
+            <h3 style="font-size: 1rem; font-weight: 500; margin-bottom: 8px;">Fast Delivery</h3>
+            <p style="font-size: 0.875rem; color: var(--gray-600);">Quick and reliable shipping across India.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-brand">
+          <a href="/" class="logo">Kitchen<span>Pro</span></a>
+          <p>Your one-stop shop for premium kitchen equipment.</p>
+        </div>
+        <div>
+          <h3>About</h3>
+          <ul>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/about">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Help</h3>
+          <ul>
+            <li><a href="/contact">Payments</a></li>
+            <li><a href="/contact">Shipping</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Policy</h3>
+          <ul>
+            <li><a href="/about">Return Policy</a></li>
+            <li><a href="/about">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <div class="container">© 2026 KitchenPro.com | All Rights Reserved</div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js?v=4"></script>
+</body>
+</html>

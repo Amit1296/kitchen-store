@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - KitchenPro</title>
+  <link rel="stylesheet" href="/css/style.css?v=4">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Kitchen<span>Pro</span></a>
+      <form class="search-bar" action="/products" method="get" role="search">
+        <input type="text" name="search" placeholder="Search for Products, Brands and More" id="searchInput" aria-label="Search products">
+        <button type="submit" class="search-btn" aria-label="Search">&#128269;</button>
+      </form>
+      <div class="nav-actions">
+        <a href="/contact" class="seller-link">Become a Seller</a>
+        <a href="/cart" class="cart-link">&#128722; Cart <span class="cart-count" id="cartCount">0</span></a>
+      </div>
+      <button class="menu-toggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <nav class="category-nav">
+    <div class="container">
+      <a href="/products?category=cookware">Cookware</a>
+      <a href="/products?category=appliances">Appliances</a>
+      <a href="/products?category=knives">Knives</a>
+      <a href="/products?category=utensils">Utensils</a>
+      <a href="/products?category=bakeware">Bakeware</a>
+      <a href="/products?category=storage">Storage</a>
+      <a href="/products">All Products</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="products-section">
+    <div class="container">
+      <div style="display: flex; gap: 24px;">
+        <!-- Filters Sidebar -->
+        <div style="width: 260px; flex-shrink: 0;">
+          <div style="background: var(--white); padding: 20px; border-radius: var(--radius-sm); border: 1px solid var(--gray-200);">
+            <h3 style="font-size: 1rem; font-weight: 500; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--gray-200);">Filters</h3>
+            
+            <div class="form-group">
+              <label>Category</label>
+              <select id="categoryFilter" onchange="filterProducts()" style="width: 100%; padding: 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm);">
+                <option value="">All Categories</option>
+                <option value="cookware">Cookware</option>
+                <option value="appliances">Appliances</option>
+                <option value="knives">Knives</option>
+                <option value="utensils">Utensils</option>
+                <option value="bakeware">Bakeware</option>
+                <option value="storage">Storage</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label>Price Range</label>
+              <div style="display: flex; gap: 8px;">
+                <input type="number" placeholder="Min" id="minPrice" onchange="filterProducts()" style="width: 50%; padding: 8px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm);">
+                <input type="number" placeholder="Max" id="maxPrice" onchange="filterProducts()" style="width: 50%; padding: 8px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm);">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label>Sort By</label>
+              <select id="sortBy" onchange="filterProducts()" style="width: 100%; padding: 10px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm);">
+                <option value="">Relevance</option>
+                <option value="price-low">Price - Low to High</option>
+                <option value="price-high">Price - High to Low</option>
+                <option value="name">Name</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Products Grid -->
+        <div style="flex: 1;">
+          <div style="background: var(--white); padding: 16px 20px; border-radius: var(--radius-sm); border: 1px solid var(--gray-200); margin-bottom: 16px;">
+            <h2 class="section-title" style="font-size: 1.25rem;">All Products <span id="resultsCount" style="font-size: 0.875rem; font-weight: 400; color: var(--gray-600);"></span></h2>
+          </div>
+          <div class="product-grid" id="productsGrid">
+            <div class="loading">Loading products...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-brand">
+          <a href="/" class="logo">Kitchen<span>Pro</span></a>
+          <p>Your one-stop shop for premium kitchen equipment and cookware.</p>
+        </div>
+        <div>
+          <h3>About</h3>
+          <ul>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/about">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Help</h3>
+          <ul>
+            <li><a href="/contact">Payments</a></li>
+            <li><a href="/contact">Shipping</a></li>
+            <li><a href="/contact">Cancellation &amp; Returns</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Policy</h3>
+          <ul>
+            <li><a href="/about">Return Policy</a></li>
+            <li><a href="/about">Terms Of Use</a></li>
+            <li><a href="/about">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-item"><span>🏪</span> Become a Seller</div>
+        <div class="footer-bottom-item"><span>💼</span> Advertise</div>
+        <div class="footer-bottom-item"><span>🎁</span> Gift Cards</div>
+        <div class="footer-bottom-item"><span>❓</span> Help Center</div>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <div class="container">© 2026 KitchenPro.com | All Rights Reserved</div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js?v=4"></script>
+  <script>
+    let allProducts = [];
+
+    fetch('/api/products')
+      .then(res => res.json())
+      .then(data => {
+        if (!data.success) throw new Error('Failed to load products');
+        allProducts = data.products || [];
+        renderProducts(allProducts);
+
+        const params = new URLSearchParams(window.location.search);
+        const category = params.get('category');
+        const search = params.get('search');
+        if (category) document.getElementById('categoryFilter').value = category;
+        if (search) document.getElementById('searchInput').value = search;
+        if (category || search) filterProducts();
+      })
+      .catch(() => {
+        document.getElementById('productsGrid').innerHTML =
+          '<div class="loading" style="grid-column: 1 / -1;">Could not load products. Please refresh the page.</div>';
+      });
+
+    function createProductCard(p) {
+      const discount = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+      const rating = productRating(p.id);
+
+      return `
+        <a href="/product/${encodeURIComponent(p.id)}" class="product-card">
+          <div class="product-image">
+            ${escapeHtml(p.image || '🍳')}
+            ${p.oldPrice ? `<span class="product-badge">${discount}% off</span>` : ''}
+            <button class="product-wishlist" onclick="event.preventDefault();" aria-label="Add to wishlist">♡</button>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">KitchenPro</div>
+            <h3 class="product-name">${escapeHtml(p.name)}</h3>
+            <div class="product-rating">
+              <span class="rating-badge">${rating}</span>
+              <span class="rating-count">(${productRatingCount(p.id)})</span>
+            </div>
+            <div class="product-price">
+              <span class="price">₹${p.price.toLocaleString('en-IN')}</span>
+              ${p.oldPrice ? `<span class="old-price">₹${p.oldPrice.toLocaleString('en-IN')}</span>` : ''}
+              ${discount > 0 ? `<span class="discount">${discount}% off</span>` : ''}
+            </div>
+            <div class="product-delivery">Free <span>delivery</span></div>
+          </div>
+        </a>
+      `;
+    }
+
+    function renderProducts(products) {
+      const grid = document.getElementById('productsGrid');
+      const count = document.getElementById('resultsCount');
+      count.textContent = `(${products.length} products)`;
+
+      if (products.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="empty-state-icon">🔍</div>
+            <h2>No Products Found</h2>
+            <p>Try changing the filters or search term</p>
+            <button class="btn btn-primary" onclick="resetFilters()">Clear Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = products.map(p => createProductCard(p)).join('');
+    }
+
+    function filterProducts() {
+      const category = document.getElementById('categoryFilter').value;
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+      const minPrice = document.getElementById('minPrice').value;
+      const maxPrice = document.getElementById('maxPrice').value;
+      const sortBy = document.getElementById('sortBy').value;
+
+      let filtered = allProducts;
+
+      if (category) {
+        filtered = filtered.filter(p => p.category === category);
+      }
+
+      if (search) {
+        filtered = filtered.filter(p =>
+          String(p.name || '').toLowerCase().includes(search) ||
+          String(p.description || '').toLowerCase().includes(search) ||
+          String(p.category || '').toLowerCase().includes(search)
+        );
+      }
+
+      if (minPrice !== '') {
+        filtered = filtered.filter(p => p.price >= parseInt(minPrice, 10));
+      }
+
+      if (maxPrice !== '') {
+        filtered = filtered.filter(p => p.price <= parseInt(maxPrice, 10));
+      }
+
+      if (sortBy === 'price-low') {
+        filtered = filtered.slice().sort((a, b) => a.price - b.price);
+      } else if (sortBy === 'price-high') {
+        filtered = filtered.slice().sort((a, b) => b.price - a.price);
+      } else if (sortBy === 'name') {
+        filtered = filtered.slice().sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      renderProducts(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById('categoryFilter').value = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('minPrice').value = '';
+      document.getElementById('maxPrice').value = '';
+      document.getElementById('sortBy').value = '';
+      renderProducts(allProducts);
+    }
+
+    document.getElementById('searchInput').addEventListener('keyup', filterProducts);
+    ['minPrice', 'maxPrice'].forEach(id => {
+      document.getElementById(id).addEventListener('input', filterProducts);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard - KitchenPro</title>
+  <link rel="stylesheet" href="/css/style.css?v=4">
+</head>
+<body>
+  <!-- Login View -->
+  <div id="loginView" class="admin-login-wrap" style="display: none;">
+    <div class="admin-login-card">
+      <h1>KitchenPro Admin</h1>
+      <p>Sign in to manage products and orders.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" autocomplete="current-password" required>
+        </div>
+        <div id="loginError" class="login-error" role="alert" style="display: none;"></div>
+        <button type="submit" class="btn btn-secondary btn-block" style="margin-top: 8px;">Sign In</button>
+      </form>
+      <p style="margin-top: 18px; text-align: center;"><a href="/">← Back to Store</a></p>
+    </div>
+  </div>
+
+  <!-- Admin App View -->
+  <div id="appView" style="display: none;">
+    <div class="admin-header">
+      <div class="container" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <h1 style="color: white;">KitchenPro Admin</h1>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span id="adminUser" style="color: white; font-size: 0.875rem;"></span>
+          <button type="button" class="admin-logout" onclick="logout()">Logout</button>
+          <a href="/" style="color: white;">← Back to Store</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-container">
+      <div class="admin-grid">
+        <aside class="admin-sidebar">
+          <a href="#" class="active" onclick="showSection('dashboard', this); return false;">Dashboard</a>
+          <a href="#" onclick="showSection('products', this); return false;">Products</a>
+          <a href="#" onclick="showSection('orders', this); return false;">Orders</a>
+        </aside>
+
+        <main class="admin-content">
+          <!-- Dashboard Section -->
+          <section id="dashboardSection">
+            <h2 style="margin-bottom: 20px;">Dashboard</h2>
+            <div class="stat-grid">
+              <div class="stat-card">
+                <div class="number" id="totalProducts">0</div>
+                <div>Products</div>
+              </div>
+              <div class="stat-card">
+                <div class="number" id="totalOrders">0</div>
+                <div>Orders</div>
+              </div>
+              <div class="stat-card">
+                <div class="number" id="pendingOrders">0</div>
+                <div>Pending</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Products Section -->
+          <section id="productsSection" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+              <h2>Products</h2>
+              <button class="btn btn-secondary" onclick="openProductModal()">+ Add Product</button>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="productsTable">
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Orders Section -->
+          <section id="ordersSection" style="display: none;">
+            <h2 style="margin-bottom: 20px;">Orders</h2>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Update Status</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTable">
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Add Product</h2>
+          <button class="modal-close" onclick="closeProductModal()" aria-label="Close">×</button>
+        </div>
+        <form id="productForm">
+          <input type="hidden" id="productId">
+          <div class="form-group">
+            <label for="productName">Product Name</label>
+            <input type="text" id="productName" required maxlength="200">
+          </div>
+          <div class="form-group">
+            <label for="productCategory">Category</label>
+            <select id="productCategory" required>
+              <option value="cookware">Cookware</option>
+              <option value="appliances">Appliances</option>
+              <option value="knives">Knives</option>
+              <option value="utensils">Utensils</option>
+              <option value="bakeware">Bakeware</option>
+              <option value="storage">Storage</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="productPrice">Price (₹)</label>
+            <input type="number" id="productPrice" min="1" step="1" required>
+          </div>
+          <div class="form-group">
+            <label for="productOldPrice">Old Price (₹) - Optional</label>
+            <input type="number" id="productOldPrice" min="1" step="1">
+          </div>
+          <div class="form-group">
+            <label for="productDescription">Description</label>
+            <textarea id="productDescription" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="productStock">Stock</label>
+            <input type="number" id="productStock" min="0" step="1" value="100" required>
+          </div>
+          <div class="form-group">
+            <label for="productImage">Image Icon (emoji) - Optional</label>
+            <input type="text" id="productImage" maxlength="20" placeholder="🍳">
+          </div>
+          <div class="form-group">
+            <label for="productFeatures">Features - Optional (one per line)</label>
+            <textarea id="productFeatures" rows="3" placeholder="5-piece complete cookware set&#10;PFOA-free non-stick coating"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="productSpecs">Specifications - Optional (Key: Value, one per line)</label>
+            <textarea id="productSpecs" rows="3" placeholder="Material: Aluminium&#10;Warranty: 2 Years"></textarea>
+          </div>
+          <div id="productFormError" class="login-error" role="alert" style="display: none;"></div>
+          <button type="submit" class="btn btn-secondary" style="width: 100%;">Save Product</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let products = [];
+    let orders = [];
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatPrice(amount) {
+      return '₹' + Number(amount || 0).toLocaleString('en-IN');
+    }
+
+    function showLogin() {
+      document.getElementById('appView').style.display = 'none';
+      document.getElementById('loginView').style.display = 'flex';
+    }
+
+    function showApp() {
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('appView').style.display = 'block';
+    }
+
+    // Fetch wrapper that redirects to the login view on an expired/missing session
+    async function apiFetch(url, options) {
+      const res = await fetch(url, options);
+      if (res.status === 401) {
+        showLogin();
+        throw new Error('unauthorized');
+      }
+      return res;
+    }
+
+    async function checkAuth() {
+      try {
+        const res = await fetch('/api/admin/me');
+        if (!res.ok) {
+          showLogin();
+          return;
+        }
+        const data = await res.json();
+        document.getElementById('adminUser').textContent = 'Signed in as ' + data.username;
+        showApp();
+        loadData();
+      } catch (e) {
+        showLogin();
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errorEl = document.getElementById('loginError');
+      errorEl.style.display = 'none';
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('loginUsername').value,
+            password: document.getElementById('loginPassword').value
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          document.getElementById('loginPassword').value = '';
+          document.getElementById('adminUser').textContent = 'Signed in as ' + data.username;
+          showApp();
+          loadData();
+        } else {
+          errorEl.textContent = data.message || 'Login failed';
+          errorEl.style.display = 'block';
+        }
+      } catch (err) {
+        errorEl.textContent = 'Could not reach the server. Please try again.';
+        errorEl.style.display = 'block';
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+
+    async function logout() {
+      try {
+        await fetch('/api/admin/logout', { method: 'POST' });
+      } catch (e) { /* ignore */ }
+      showLogin();
+    }
+
+    // Load data
+    async function loadData() {
+      try {
+        const [productsRes, ordersRes] = await Promise.all([
+          apiFetch('/api/products'),
+          apiFetch('/api/admin/orders')
+        ]);
+
+        const productsData = await productsRes.json();
+        const ordersData = await ordersRes.json();
+
+        products = productsData.products || [];
+        orders = ordersData.orders || [];
+
+        updateDashboard();
+        renderProductsTable();
+        renderOrdersTable();
+      } catch (e) {
+        if (e.message !== 'unauthorized') {
+          console.error('Failed to load dashboard data', e);
+        }
+      }
+    }
+
+    function updateDashboard() {
+      document.getElementById('totalProducts').textContent = products.length;
+      document.getElementById('totalOrders').textContent = orders.length;
+      document.getElementById('pendingOrders').textContent = orders.filter(o => o.status === 'pending').length;
+    }
+
+    function renderProductsTable() {
+      const tbody = document.getElementById('productsTable');
+      tbody.innerHTML = products.map(p => `
+        <tr>
+          <td>${Number(p.id)}</td>
+          <td>${escapeHtml(p.image || '')} ${escapeHtml(p.name)}</td>
+          <td>${escapeHtml(p.category)}</td>
+          <td>${formatPrice(p.price)}</td>
+          <td>${Number(p.stock) || 0}</td>
+          <td>
+            <button onclick="editProduct(${Number(p.id)})" style="margin-right: 5px;">Edit</button>
+            <button onclick="deleteProduct(${Number(p.id)})" style="color: var(--danger);">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderOrdersTable() {
+      const tbody = document.getElementById('ordersTable');
+      if (orders.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--gray-600);">No orders yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = orders.map(o => {
+        const customer = o.customer || {};
+        return `
+          <tr>
+            <td>#${Number(o.id)}</td>
+            <td>
+              <div>${escapeHtml(customer.name || 'N/A')}</div>
+              <div style="font-size: 0.75rem; color: var(--gray-600);">${escapeHtml(customer.phone || '')}</div>
+            </td>
+            <td>${formatPrice(o.total)}</td>
+            <td>
+              <span class="badge badge-${o.status === 'delivered' ? 'success' : o.status === 'pending' ? 'warning' : ''}">${escapeHtml(o.status)}</span>
+            </td>
+            <td>${new Date(o.createdAt).toLocaleDateString('en-IN')}</td>
+            <td>
+              <select onchange="updateOrderStatus(${Number(o.id)}, this.value)" aria-label="Update order status">
+                <option value="pending" ${o.status === 'pending' ? 'selected' : ''}>Pending</option>
+                <option value="confirmed" ${o.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
+                <option value="shipped" ${o.status === 'shipped' ? 'selected' : ''}>Shipped</option>
+                <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>Delivered</option>
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function showSection(section, linkEl) {
+      document.querySelectorAll('.admin-content section').forEach(s => s.style.display = 'none');
+      document.getElementById(section + 'Section').style.display = 'block';
+
+      document.querySelectorAll('.admin-sidebar a').forEach(a => a.classList.remove('active'));
+      if (linkEl) linkEl.classList.add('active');
+    }
+
+    function openProductModal(product = null) {
+      const errorEl = document.getElementById('productFormError');
+      errorEl.style.display = 'none';
+      document.getElementById('productModal').classList.add('active');
+      document.getElementById('modalTitle').textContent = product ? 'Edit Product' : 'Add Product';
+
+      if (product) {
+        document.getElementById('productId').value = product.id;
+        document.getElementById('productName').value = product.name || '';
+        document.getElementById('productCategory').value = product.category || 'cookware';
+        document.getElementById('productPrice').value = product.price;
+        document.getElementById('productOldPrice').value = product.oldPrice || '';
+        document.getElementById('productDescription').value = product.description || '';
+        document.getElementById('productStock').value = product.stock != null ? product.stock : 100;
+        document.getElementById('productImage').value = product.image || '';
+        document.getElementById('productFeatures').value = Array.isArray(product.features) ? product.features.join('\n') : '';
+        document.getElementById('productSpecs').value = product.specifications
+          ? Object.entries(product.specifications).map(([k, v]) => k + ': ' + v).join('\n')
+          : '';
+      } else {
+        document.getElementById('productForm').reset();
+        document.getElementById('productId').value = '';
+        document.getElementById('productStock').value = 100;
+      }
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.remove('active');
+    }
+
+    function editProduct(id) {
+      const product = products.find(p => p.id === id);
+      if (product) openProductModal(product);
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm('Are you sure you want to delete this product?')) return;
+      try {
+        const res = await apiFetch(`/api/admin/products/${id}`, { method: 'DELETE' });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          alert(data.message || 'Could not delete product.');
+        }
+      } catch (e) { /* unauthorized is handled by apiFetch */ }
+      loadData();
+    }
+
+    document.getElementById('productForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errorEl = document.getElementById('productFormError');
+      errorEl.style.display = 'none';
+
+      const id = document.getElementById('productId').value;
+
+      const featureLines = document.getElementById('productFeatures').value
+        .split('\n').map(line => line.trim()).filter(Boolean);
+      const specifications = {};
+      document.getElementById('productSpecs').value.split('\n').forEach(line => {
+        const idx = line.indexOf(':');
+        if (idx > 0) {
+          const key = line.slice(0, idx).trim();
+          const value = line.slice(idx + 1).trim();
+          if (key && value) specifications[key] = value;
+        }
+      });
+
+      const oldPriceValue = document.getElementById('productOldPrice').value;
+      const productData = {
+        name: document.getElementById('productName').value.trim(),
+        category: document.getElementById('productCategory').value,
+        price: parseInt(document.getElementById('productPrice').value, 10),
+        oldPrice: oldPriceValue ? parseInt(oldPriceValue, 10) : null,
+        description: document.getElementById('productDescription').value.trim(),
+        stock: parseInt(document.getElementById('productStock').value, 10),
+        image: document.getElementById('productImage').value.trim() || '🍳',
+        features: featureLines,
+        specifications: specifications
+      };
+
+      try {
+        const url = id ? `/api/admin/products/${id}` : '/api/admin/products';
+        const method = id ? 'PUT' : 'POST';
+        const res = await apiFetch(url, {
+          method: method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(productData)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          const details = Array.isArray(data.errors) ? ' ' + data.errors.join('; ') : '';
+          errorEl.textContent = (data.message || 'Could not save product.') + details;
+          errorEl.style.display = 'block';
+          return;
+        }
+        closeProductModal();
+        loadData();
+      } catch (e) {
+        if (e.message !== 'unauthorized') {
+          errorEl.textContent = 'Could not save product. Please try again.';
+          errorEl.style.display = 'block';
+        }
+      }
+    });
+
+    async function updateOrderStatus(id, status) {
+      try {
+        const res = await apiFetch(`/api/admin/orders/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: status })
+        });
+        if (!res.ok && res.status !== 401) {
+          const data = await res.json().catch(() => ({}));
+          alert(data.message || 'Could not update order status.');
+        }
+      } catch (e) { /* unauthorized is handled by apiFetch */ }
+      loadData();
+    }
+
+    checkAuth();
+  </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - KitchenPro</title>
+  <link rel="stylesheet" href="/css/style.css?v=4">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Kitchen<span>Pro</span></a>
+      <form class="search-bar" action="/products" method="get" role="search">
+        <input type="text" name="search" placeholder="Search for Products, Brands and More" aria-label="Search products">
+        <button type="submit" class="search-btn" aria-label="Search">&#128269;</button>
+      </form>
+      <div class="nav-actions">
+        <a href="/contact" class="seller-link">Become a Seller</a>
+        <a href="/cart" class="cart-link">&#128722; Cart <span class="cart-count" id="cartCount">0</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="cart-section">
+    <div class="container">
+      <div class="cart-grid">
+        <div class="cart-items">
+          <div class="cart-header">My Cart (<span id="cartItemCount">0</span>)</div>
+          <div id="cartContent">
+            <div class="loading">Loading cart...</div>
+          </div>
+        </div>
+        <div class="cart-summary" id="cartSummary">
+          <div class="cart-summary-header">PRICE DETAILS</div>
+          <div class="cart-summary-body" id="summaryContent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-brand">
+          <a href="/" class="logo">Kitchen<span>Pro</span></a>
+          <p>Your one-stop shop for premium kitchen equipment.</p>
+        </div>
+        <div>
+          <h3>About</h3>
+          <ul>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/about">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Help</h3>
+          <ul>
+            <li><a href="/contact">Payments</a></li>
+            <li><a href="/contact">Shipping</a></li>
+            <li><a href="/contact">Returns</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Policy</h3>
+          <ul>
+            <li><a href="/about">Return Policy</a></li>
+            <li><a href="/about">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <div class="container">© 2026 KitchenPro.com | All Rights Reserved</div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js?v=4"></script>
+  <script>
+    function getSaved() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('savedForLater') || '[]');
+        return Array.isArray(saved) ? saved : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function setSaved(saved) {
+      localStorage.setItem('savedForLater', JSON.stringify(saved));
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const saved = getSaved();
+      const content = document.getElementById('cartContent');
+      const summary = document.getElementById('summaryContent');
+      const countEl = document.getElementById('cartItemCount');
+
+      countEl.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+      let itemsHtml = '';
+      if (cart.length === 0) {
+        itemsHtml = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🛒</div>
+            <h2>Your Cart is Empty!</h2>
+            <p>Add items to it now.</p>
+            <a href="/products" class="btn btn-primary">Shop Now</a>
+          </div>
+        `;
+      } else {
+        itemsHtml = cart.map(item => {
+          const discount = item.oldPrice ? Math.round((1 - item.price / item.oldPrice) * 100) : 0;
+          return `
+            <div class="cart-item">
+              <div class="cart-item-image">${escapeHtml(item.image || '🍳')}</div>
+              <div class="cart-item-info">
+                <h3 class="cart-item-name">${escapeHtml(item.name)}</h3>
+                <div class="cart-item-seller">Seller: KitchenPro</div>
+                <div class="cart-item-price">
+                  <span class="price">₹${Number(item.price).toLocaleString('en-IN')}</span>
+                  ${item.oldPrice ? `<span class="old-price">₹${Number(item.oldPrice).toLocaleString('en-IN')}</span>` : ''}
+                  ${discount > 0 ? `<span class="discount">${discount}% off</span>` : ''}
+                </div>
+                <div class="cart-item-actions">
+                  <div class="quantity-controls">
+                    <button onclick="updateQuantity(${Number(item.id)}, -1)" aria-label="Decrease quantity">−</button>
+                    <span>${item.quantity}</span>
+                    <button onclick="updateQuantity(${Number(item.id)}, 1)" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button class="cart-item-remove" onclick="removeFromCart(${Number(item.id)})">REMOVE</button>
+                  <button class="cart-item-save" onclick="saveForLater(${Number(item.id)})">SAVE FOR LATER</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      let savedHtml = '';
+      if (saved.length > 0) {
+        savedHtml = `
+          <div class="saved-for-later">
+            <div class="cart-header" style="margin-top: 24px;">Saved for Later (${saved.length})</div>
+            ${saved.map(item => `
+              <div class="cart-item">
+                <div class="cart-item-image">${escapeHtml(item.image || '🍳')}</div>
+                <div class="cart-item-info">
+                  <h3 class="cart-item-name">${escapeHtml(item.name)}</h3>
+                  <div class="cart-item-price">
+                    <span class="price">₹${Number(item.price).toLocaleString('en-IN')}</span>
+                  </div>
+                  <div class="cart-item-actions">
+                    <button class="cart-item-save" onclick="moveToCart(${Number(item.id)})">MOVE TO CART</button>
+                    <button class="cart-item-remove" onclick="removeSaved(${Number(item.id)})">REMOVE</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      content.innerHTML = itemsHtml + savedHtml;
+
+      if (cart.length === 0) {
+        summary.innerHTML = '';
+        return;
+      }
+
+      let total = 0;
+      let discountAmount = 0;
+      for (const item of cart) {
+        total += item.price * item.quantity;
+        if (item.oldPrice && item.oldPrice > item.price) {
+          discountAmount += (item.oldPrice - item.price) * item.quantity;
+        }
+      }
+      const tax = Math.round(total * 0.18);
+      const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+      summary.innerHTML = `
+        <div class="summary-row">
+          <span>Price (${itemCount} items)</span>
+          <span>₹${(total + discountAmount).toLocaleString('en-IN')}</span>
+        </div>
+        <div class="summary-row">
+          <span>Discount</span>
+          <span class="summary-discount">− ₹${discountAmount.toLocaleString('en-IN')}</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery Charges</span>
+          <span style="color: var(--success); font-weight: 500;">FREE</span>
+        </div>
+        <div class="summary-row">
+          <span>GST (18%)</span>
+          <span>₹${tax.toLocaleString('en-IN')}</span>
+        </div>
+        <div class="summary-total">
+          <span>Total Amount</span>
+          <span>₹${(total + tax).toLocaleString('en-IN')}</span>
+        </div>
+        <div class="summary-message">You will save ₹${discountAmount.toLocaleString('en-IN')} on this order</div>
+        <div class="cart-checkout-btn">
+          <a href="/checkout" class="btn btn-secondary btn-block">PLACE ORDER</a>
+        </div>
+      `;
+    }
+
+    function updateQuantity(id, change) {
+      const cart = getCart();
+      const item = cart.find(i => i.id === id);
+      if (item) {
+        item.quantity += change;
+        if (item.quantity <= 0) {
+          removeFromCart(id);
+          return;
+        }
+      }
+      saveCart(cart);
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      const cart = getCart().filter(i => i.id !== id);
+      saveCart(cart);
+      renderCart();
+    }
+
+    function saveForLater(id) {
+      const cart = getCart();
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      saveCart(cart.filter(i => i.id !== id));
+      const saved = getSaved();
+      if (!saved.some(i => i.id === id)) {
+        saved.push(item);
+        setSaved(saved);
+      }
+      showToast('Saved for later');
+      renderCart();
+    }
+
+    function moveToCart(id) {
+      const saved = getSaved();
+      const item = saved.find(i => i.id === id);
+      if (!item) return;
+      setSaved(saved.filter(i => i.id !== id));
+      const cart = getCart();
+      const existing = cart.find(i => i.id === id);
+      if (existing) {
+        existing.quantity += item.quantity;
+      } else {
+        cart.push(item);
+      }
+      saveCart(cart);
+      showToast('Moved to cart');
+      renderCart();
+    }
+
+    function removeSaved(id) {
+      setSaved(getSaved().filter(i => i.id !== id));
+      renderCart();
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

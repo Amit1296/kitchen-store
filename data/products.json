@@ -1,0 +1,181 @@
+[
+  {
+    "id": 1,
+    "name": "Non-Stick Cookware Set (5 Pcs)",
+    "category": "cookware",
+    "price": 2499,
+    "oldPrice": 3999,
+    "description": "Premium non-stick cookware set including frying pan, kadhai, tawa, sauce pan, and dinner set. PFOA-free coating for healthy cooking. Even heat distribution for perfect cooking results.",
+    "image": "🍳",
+    "stock": 50,
+    "features": [
+      "5-piece complete cookware set",
+      "PFOA-free non-stick coating",
+      "Even heat distribution",
+      "Cool-touch handles",
+      "Dishwasher safe"
+    ],
+    "specifications": {
+      "Material": "Aluminium with non-stick coating",
+      "Pieces": "5 (Frying Pan, Kadhai, Tawa, Sauce Pan, Dosa Tawa)",
+      "Warranty": "2 Years"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Professional Chef Knife Set (7 Pcs)",
+    "category": "knives",
+    "price": 1899,
+    "oldPrice": 2999,
+    "description": "Professional grade stainless steel knife set with wooden block. Includes chef's knife, bread knife, utility knife, paring knife, and more. Razor-sharp edges for precision cutting.",
+    "image": "🔪",
+    "stock": 30,
+    "features": [
+      "7-piece professional knife set",
+      "High-carbon stainless steel",
+      "Razor-sharp edges",
+      "Ergonomic handles",
+      "Wooden storage block included"
+    ],
+    "specifications": {
+      "Material": "High-carbon stainless steel",
+      "Pieces": "7 Knives + Wooden Block",
+      "Warranty": "Lifetime"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Electric Blender & Mixer Grinder",
+    "category": "appliances",
+    "price": 3499,
+    "oldPrice": 4999,
+    "description": " powerful 750W mixer grinder with 3 stainless steel jars. Perfect for grinding, blending, and mixing. Motor overload protection for safety.",
+    "image": "⚡",
+    "stock": 25,
+    "features": [
+      "750W powerful motor",
+      "3 stainless steel jars",
+      "Multi-purpose grinding",
+      "Motor overload protection",
+      "3-speed control with pulse"
+    ],
+    "specifications": {
+      "Power": "750 Watts",
+      "Jars": "3 (Liquidizer, Chutney, Dry Grinding)",
+      "Speed": "3 Speed + Pulse",
+      "Warranty": "2 Years"
+    }
+  },
+  {
+    "id": 4,
+    "name": "Silicone Spatula Set (6 Pcs)",
+    "category": "utensils",
+    "price": 499,
+    "oldPrice": 799,
+    "description": "Heat-resistant silicone spatula set in vibrant colors. Perfect for baking, cooking, and serving. BPA-free and safe for non-stick cookware.",
+    "image": "🥄",
+    "stock": 100,
+    "features": [
+      "6-piece spatula set",
+      "Heat-resistant up to 230°C",
+      "BPA-free food-grade silicone",
+      "Safe for non-stick cookware",
+      "Easy to clean"
+    ],
+    "specifications": {
+      "Material": "Food-grade Silicone",
+      "Heat Resistance": "Up to 230°C",
+      "Dishwasher": "Safe"
+    }
+  },
+  {
+    "id": 5,
+    "name": "Baking Tray Set (3 Pcs)",
+    "category": "bakeware",
+    "price": 899,
+    "oldPrice": 1299,
+    "description": "Non-stick baking tray set including cookie sheet, cake pan, and muffin tray. Heavy-gauge steel for even baking. Perfect for home bakers.",
+    "image": "🧁",
+    "stock": 40,
+    "features": [
+      "3-piece baking set",
+      "Non-stick coating",
+      "Heavy-gauge steel",
+      "Oven safe up to 250°C",
+      "Easy release surface"
+    ],
+    "specifications": {
+      "Material": "Carbon Steel with non-stick coating",
+      "Pieces": "1 Cookie Sheet, 1 Cake Pan, 1 Muffin Tray",
+      "Oven Safe": "Up to 250°C"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Airtight Container Set (12 Pcs)",
+    "category": "storage",
+    "price": 1199,
+    "oldPrice": 1699,
+    "description": "BPA-free airtight food storage containers in various sizes. Perfect for storing dry fruits, spices, flour, sugar, and more. Keeps food fresh for longer.",
+    "image": "📦",
+    "stock": 60,
+    "features": [
+      "12-piece container set",
+      "Airtight locking lids",
+      "BPA-free material",
+      "Various sizes included",
+      "Stackable design"
+    ],
+    "specifications": {
+      "Material": "Food-grade BPA-free Plastic",
+      "Pieces": "12 (Various Sizes)",
+      "Lid Type": "Airtight Lock"
+    }
+  },
+  {
+    "id": 7,
+    "name": "Pressure Cooker 5 Litre",
+    "category": "cookware",
+    "price": 1599,
+    "oldPrice": 2199,
+    "description": "Heavy-bottom pressure cooker with safety valve and gasket release system. Perfect for Indian cooking. ISI certified for safety.",
+    "image": "🍲",
+    "stock": 35,
+    "features": [
+      "5 litre capacity",
+      "Heavy-bottom for even cooking",
+      "Safety valve and gasket release",
+      "ISI certified",
+      "Induction compatible"
+    ],
+    "specifications": {
+      "Capacity": "5 Litres",
+      "Material": "Aluminium",
+      "Induction Compatible": "Yes",
+      "Certification": "ISI"
+    }
+  },
+  {
+    "id": 8,
+    "name": "Stainless Steel Dinner Set (24 Pcs)",
+    "category": "cookware",
+    "price": 2999,
+    "oldPrice": 4499,
+    "description": "Premium stainless steel dinner set for 4 persons. Includes plates, bowls, glasses, and spoons. Mirror finish for elegant dining.",
+    "image": "🍽️",
+    "stock": 20,
+    "features": [
+      "24-piece complete set",
+      "Serves 4 persons",
+      "Mirror finish",
+      "Rust resistant",
+      "Dishwasher safe"
+    ],
+    "specifications": {
+      "Material": "Stainless Steel",
+      "Pieces": "24",
+      "Serves": "4 Persons",
+      "Finish": "Mirror Polish"
+    }
+  }
+]

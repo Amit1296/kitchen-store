@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - KitchenPro</title>
+  <link rel="stylesheet" href="/css/style.css?v=4">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container">
+      <a href="/" class="logo">Kitchen<span>Pro</span></a>
+      <form class="search-bar" action="/products" method="get" role="search">
+        <input type="text" name="search" placeholder="Search for Products, Brands and More" aria-label="Search products">
+        <button type="submit" class="search-btn" aria-label="Search">&#128269;</button>
+      </form>
+      <div class="nav-actions">
+        <a href="/contact" class="seller-link">Become a Seller</a>
+        <a href="/cart" class="cart-link">&#128722; Cart <span class="cart-count" id="cartCount">0</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="cart-section">
+    <div class="container">
+      <div class="checkout-grid">
+        <div class="checkout-form">
+          <h2 class="form-section-title">DELIVERY ADDRESS</h2>
+          <form id="checkoutForm">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter full name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter email" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="Enter 10-digit mobile number" pattern="[+0-9][0-9\s\-]{7,18}" title="8 to 19 digits, may start with +" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="address">Delivery Address</label>
+              <textarea id="address" name="address" rows="3" placeholder="Enter complete address" required></textarea>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" placeholder="Enter city" required>
+              </div>
+              <div class="form-group">
+                <label for="pincode">PIN Code</label>
+                <input type="text" id="pincode" name="pincode" placeholder="Enter PIN code" pattern="[0-9]{4,10}" title="4 to 10 digits" required>
+              </div>
+            </div>
+            
+            <div id="alertContainer"></div>
+            
+            <button type="submit" class="btn btn-secondary btn-block btn-lg" style="margin-top: 20px;">CONTINUE</button>
+          </form>
+        </div>
+        
+        <div>
+          <div class="cart-summary">
+            <div class="cart-summary-header">PRICE DETAILS</div>
+            <div class="cart-summary-body" id="orderSummary"></div>
+          </div>
+          
+          <div style="background: var(--white); padding: 20px; border-radius: var(--radius-sm); border: 1px solid var(--gray-200); margin-top: 16px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+              <span style="font-size: 1.5rem;">🛡️</span>
+              <div>
+                <h4 style="font-size: 0.9375rem; font-weight: 500;">Safe and Secure Payment</h4>
+                <p style="font-size: 0.8125rem; color: var(--gray-600);">All payments are encrypted and secure</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <span style="background: var(--gray-100); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.8125rem;">💳 Credit Card</span>
+              <span style="background: var(--gray-100); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.8125rem;">🏦 Debit Card</span>
+              <span style="background: var(--gray-100); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.8125rem;">📱 UPI</span>
+              <span style="background: var(--gray-100); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.8125rem;">💵 COD</span>
+              <span style="background: var(--gray-100); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.8125rem;">🏦 Net Banking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-copyright">
+      <div class="container">© 2026 KitchenPro.com | All Rights Reserved</div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js?v=4"></script>
+  <script>
+    function renderOrderSummary() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const summary = document.getElementById('orderSummary');
+      
+      if (cart.length === 0) {
+        window.location.href = '/cart';
+        return;
+      }
+      
+      let total = 0;
+      let discountAmount = 0;
+      const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      
+      cart.forEach(item => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+        if (item.oldPrice) {
+          discountAmount += (item.oldPrice - item.price) * item.quantity;
+        }
+      });
+      
+      const tax = Math.round(total * 0.18);
+      
+      summary.innerHTML = `
+        <div class="summary-row">
+          <span>Price (${itemCount} items)</span>
+          <span>₹${(total + discountAmount).toLocaleString()}</span>
+        </div>
+        <div class="summary-row">
+          <span>Discount</span>
+          <span class="summary-discount">− ₹${discountAmount.toLocaleString()}</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery Charges</span>
+          <span style="color: var(--success); font-weight: 500;">FREE</span>
+        </div>
+        <div class="summary-row">
+          <span>GST (18%)</span>
+          <span>₹${tax.toLocaleString('en-IN')}</span>
+        </div>
+        <div class="summary-total">
+          <span>Total Amount</span>
+          <span>₹${(total + tax).toLocaleString()}</span>
+        </div>
+        <div class="summary-message">You will save ₹${discountAmount.toLocaleString()} on this order</div>
+      `;
+    }
+    
+    document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const cart = getCart();
+      if (cart.length === 0) {
+        showToast('Your cart is empty!', 'error');
+        return;
+      }
+
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      // Only send product ids and quantities; the server calculates prices and totals
+      const order = {
+        items: cart.map(item => ({ id: item.id, quantity: item.quantity })),
+        customer: {
+          name: document.getElementById('name').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          address: document.getElementById('address').value.trim(),
+          city: document.getElementById('city').value.trim(),
+          pincode: document.getElementById('pincode').value.trim(),
+        }
+      };
+
+      const alertContainer = document.getElementById('alertContainer');
+
+      try {
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(order)
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          localStorage.removeItem('cart');
+          alertContainer.innerHTML = `
+            <div class="alert alert-success">
+              <span style="font-size: 1.5rem;">✅</span>
+              <div>
+                <strong>Order Placed Successfully!</strong><br>
+                <span style="font-size: 0.875rem;">Order ID: #${Number(data.order.id)} &middot; Total: ${formatPrice(data.order.total)} (incl. GST ${formatPrice(data.order.tax)})</span>
+              </div>
+            </div>
+          `;
+          document.getElementById('checkoutForm').style.display = 'none';
+          updateCartCount();
+          document.getElementById('orderSummary').innerHTML =
+            '<p style="color: var(--gray-600);">Thank you for your order! You will receive a confirmation email shortly.</p>';
+        } else {
+          const details = Array.isArray(data.errors) && data.errors.length
+            ? '<ul style="margin: 8px 0 0 20px;">' + data.errors.map(err => `<li>${escapeHtml(err)}</li>`).join('') + '</ul>'
+            : '';
+          alertContainer.innerHTML = `
+            <div class="alert alert-error" style="background: #fdecea; color: #b71c1c; padding: 12px 16px; border-radius: 8px; margin-top: 12px;">
+              <strong>${escapeHtml(data.message || 'Error placing order. Please try again.')}</strong>${details}
+            </div>
+          `;
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      } catch (err) {
+        alertContainer.innerHTML = `
+          <div class="alert alert-error" style="background: #fdecea; color: #b71c1c; padding: 12px 16px; border-radius: 8px; margin-top: 12px;">
+            <strong>Error placing order. Please try again.</strong>
+          </div>
+        `;
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+
+    renderOrderSummary();
+  </script>
+</body>
+</html>

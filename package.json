@@ -1,0 +1,25 @@
+{
+  "name": "kitchen-store",
+  "version": "1.0.0",
+  "description": "Kitchen Equipment E-Commerce Website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test test/api.test.js"
+  },
+  "keywords": [
+    "kitchen",
+    "equipment",
+    "ecommerce",
+    "cookware"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
